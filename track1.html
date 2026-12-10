@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track 1: Automatic speech recognition · Rimay Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="index.html">Rimay Challenge</a>
+    <nav class="site-nav" aria-label="Main">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="Open menu">
+      <label for="nav-trigger" class="menu-icon" aria-hidden="true">☰</label>
+      <div class="trigger">
+        <a href="index.html">About</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="track1.html" aria-current="page">Track 1</a>
+        <a href="track2.html">Track 2</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="about-us.html">About Us</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrapper">
+<h1 style="font-size:2rem;font-weight:700;letter-spacing:-0.5px;margin:34px 0 6px">Track 1: Automatic speech recognition</h1>
+<p class="muted">Transcribe read and spontaneous Puno Quechua from speakers who are not in the training data.</p>
+<h2>Task</h2>
+<ul>
+  <li>The blind test set (RimayASR, about 5 h: about 2.5 h scripted and 2.5 h spontaneous speech) is released as audio only, without speech-type or speaker labels.</li>
+  <li>Any public data or pretrained model may be used, including other Quechua varieties and large multilingual models, if it is declared in the paper.</li>
+  <li>Both Common Voice sets (scripted and spontaneous) may be used, and teams may define their own train and dev splits.</li>
+  <li>Output: one normalised transcript per utterance, as a TSV file in the format of the submission validator.</li>
+</ul>
+<h2>Evaluation</h2>
+<ul>
+  <li><b>Primary ranking:</b> word error rate (WER) on the full blind set.</li>
+  <li><b>Secondary:</b> character error rate (CER); WER per speech type (scripted, spontaneous).</li>
+  <li><b>Fairness:</b> WER by gender and by age group.</li>
+  <li><b>Normalisation:</b> lowercasing, punctuation removal and a fixed spelling normalisation for orthographic variants, applied identically to hypotheses and references. Rates are corpus-level.</li>
+</ul>
+<h2>Baselines</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Baseline</th><th>Reference WER (public test split)</th></tr></thead>
+<tbody>
+<tr><td>XLS-R 300M, continued pre-training on corpus audio, fine-tuned on scripted and spontaneous speech</td><td>11.6 read · 16.0 spontaneous</td></tr>
+<tr><td>omniASR_LLM_300M, zero-shot</td><td>22.4 read · 20.5 spontaneous</td></tr>
+</tbody></table></div>
+<p class="notice"><b>Note on the omniASR family.</b> Omnilingual ASR models may have seen Common Voice Puno Quechua, including the scripted-speech prompt texts, during pre-training. With these models it is hard to guarantee a text-disjoint evaluation on Common Voice splits, so results there may be optimistic. The blind test is not affected: its scripted sentences do not appear in Common Voice. Teams using omniASR models should say so in their paper.</p>
+<p>Code and models: <a href="https://github.com/QuechuaBase/asr-puno-quechua" target="_blank" rel="noopener">QuechuaBase/asr-puno-quechua</a></p>
+<h2>General rules</h2>
+<ul>
+  <li>Register by 11 January 2027. Registration includes acceptance of these rules and of the Mozilla Data Collective data usage agreement.</li>
+  <li>Test audio and test text may not be used for training, adaptation, manual inspection or labelling. Test data must be processed automatically.</li>
+  <li>At most three scored submissions per track. The last valid submission is ranked.</li>
+  <li>To be ranked, submit a system description paper to Interspeech 2027 by 9 February 2027, declaring all training data and pretrained models.</li>
+  <li>Systems with publicly released code and models receive a reproducibility mark on the leaderboard.</li>
+  <li>Systems by the organisers and their labs are marked and not eligible for ranking or awards.</li>
+</ul>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <span>Rimay Challenge · Interspeech 2027</span>
+    <span><a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+  </div>
+</footer>
+</body>
+</html>

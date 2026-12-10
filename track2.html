@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track 2: Text-to-speech · Rimay Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="index.html">Rimay Challenge</a>
+    <nav class="site-nav" aria-label="Main">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="Open menu">
+      <label for="nav-trigger" class="menu-icon" aria-hidden="true">☰</label>
+      <div class="trigger">
+        <a href="index.html">About</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="track1.html">Track 1</a>
+        <a href="track2.html" aria-current="page">Track 2</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="about-us.html">About Us</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrapper">
+<h1 style="font-size:2rem;font-weight:700;letter-spacing:-0.5px;margin:34px 0 6px">Track 2: Text-to-speech</h1>
+<p class="muted">Build natural, intelligible and anonymised Puno Quechua voices.</p>
+<h2>Task</h2>
+<ul>
+  <li>Synthesise a hidden list of about 200 Puno Quechua sentences (RimayTTS), released as text only. Half are new scripted prompts, half are transcripts of new spontaneous recordings; together they cover every phoneme, including ejectives, aspirates and uvular stops.</li>
+  <li>Training data: any public data or model, if declared. Both Common Voice sets (scripted and spontaneous) may be used, with splits of your choice.</li>
+  <li>Submit at least one female and one male voice. Each voice must be synthetic and anonymised so that it cannot be traced to an individual contributor, and must pass the published voice-safety check.</li>
+  <li>Output: one 16-bit WAV file per sentence and voice, at 22.05 kHz or higher. All audio is loudness-normalised before evaluation.</li>
+</ul>
+<h2>Evaluation</h2>
+<ul>
+  <li><b>Intelligibility:</b> ASR-based CER of the synthesised audio against the input text, with the Track 1 XLS-R baseline.</li>
+  <li><b>Naturalness:</b> UTMOS predicted mean opinion score (1 to 5).</li>
+  <li><b>Primary ranking:</b> mean of the rank on intelligibility and the rank on naturalness.</li>
+  <li><b>Secondary:</b> NISQA predicted MOS; CER from a second ASR system. All scores per voice.</li>
+  <li><b>Human evaluation:</b> a MOS test with native Puno Quechua listeners on the top systems, reported in March 2027.</li>
+</ul>
+<h2>Baseline</h2>
+<p>VITS (Coqui TTS) trained on scripted speech, with four anonymised female voices built from cluster centroids of speaker embeddings (NISQA MOS 2.98 to 4.30 per voice). Code and models: <a href="https://github.com/QuechuaBase/tts-puno-quechua" target="_blank" rel="noopener">QuechuaBase/tts-puno-quechua</a></p>
+<h2>General rules</h2>
+<ul>
+  <li>Register by 11 January 2027. Registration includes acceptance of these rules and of the Mozilla Data Collective data usage agreement.</li>
+  <li>Test audio and test text may not be used for training, adaptation, manual inspection or labelling. Test data must be processed automatically.</li>
+  <li>At most three scored submissions per track. The last valid submission is ranked.</li>
+  <li>To be ranked, submit a system description paper to Interspeech 2027 by 9 February 2027, declaring all training data and pretrained models.</li>
+  <li>Systems with publicly released code and models receive a reproducibility mark on the leaderboard.</li>
+  <li>Systems by the organisers and their labs are marked and not eligible for ranking or awards.</li>
+</ul>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <span>Rimay Challenge · Interspeech 2027</span>
+    <span><a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+  </div>
+</footer>
+</body>
+</html>

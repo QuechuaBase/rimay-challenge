@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rimay Challenge · Interspeech 2027</title>
+<meta name="description" content="Rimay Challenge: speech recognition and synthesis for Puno Quechua, a challenge of Interspeech 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="index.html">Rimay Challenge</a>
+    <nav class="site-nav" aria-label="Main">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="Open menu">
+      <label for="nav-trigger" class="menu-icon" aria-hidden="true">☰</label>
+      <div class="trigger">
+        <a href="index.html" aria-current="page">About</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="track1.html">Track 1</a>
+        <a href="track2.html">Track 2</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="about-us.html">About Us</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrapper">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-photo">
+      <img src="assets/img/community.jpg" width="1600" height="791"
+           alt="Members of the Illariy Ch'aska association in Nuñoa, Puno, gathered in front of an adobe wall with woven textiles, a Peruvian flag and a baby alpaca.">
+      <span class="photo-credit">Illariy Ch'aska, Nuñoa (Melgar, Puno), Peru · Photo: <a href="https://elwin.huamanquispe.com/" target="_blank" rel="noopener">Elwin Huaman</a></span>
+    </div>
+    <h1>Rimay Challenge</h1>
+    <p class="tagline">Speech Recognition and Synthesis for Puno Quechua</p>
+    <p class="event">Interspeech 2027</p>
+    <!-- <p class="where">São Paulo, Brazil · 29 August to 2 September 2027</p> -->
+    <div class="buttons">
+      <!-- TODO: replace # with the registration form URL -->
+      <a class="btn primary" href="#">Register your team <small>· by 11 Jan 2027</small></a>
+      <a class="btn" href="#call">Call for participation</a>
+    </div>
+  </section>
+
+  <!-- Key dates (states set by assets/js/site.js from the dates) -->
+  <ol class="timeline" aria-label="Key dates" style="--n:6">
+    <li><time datetime="2026-12-10">10 Dec</time><span class="label">Registration opens</span></li>
+    <li><time datetime="2027-01-11">11 Jan</time><span class="label">Registration closes</span></li>
+    <li><time datetime="2027-01-13">13 Jan</time><span class="label">Blind test released</span></li>
+    <li><time datetime="2027-01-31">31 Jan</time><span class="label">Submissions due</span></li>
+    <li><time datetime="2027-02-05">5 Feb</time><span class="label">Results to teams</span></li>
+    <li><time datetime="2027-02-09">9 Feb</time><span class="label">Interspeech paper deadline</span></li>
+  </ol>
+  <p class="small muted timeline-note">All deadlines 23:59 AoE · <a href="timeline.html">Full timeline →</a></p>
+
+
+  <!-- Supporters. The list is duplicated by assets/js/site.js to scroll seamlessly; edit logos here only. -->
+  <section class="partners" aria-labelledby="partners-title">
+    <!-- <h2 id="partners-title">Organised and supported by</h2> -->
+    <div class="marquee">
+    <ul class="logos track">
+      <li><a class="logo" href="https://www.chia.cam.ac.uk" target="_blank" rel="noopener"><img src="assets/img/logos/chia-trim.png" alt="Centre for Human-Inspired Artificial Intelligence (CHIA), University of Cambridge" loading="lazy"></a></li>
+      <li><a class="logo" href="https://www.c2d3.cam.ac.uk" target="_blank" rel="noopener"><img src="assets/img/logos/c2d3.png" alt="Cambridge Centre for Data-Driven Discovery (C2D3)" loading="lazy"></a></li>
+      <li><a class="logo" href="https://www.cam.ac.uk" target="_blank" rel="noopener"><img src="assets/img/logos/cambridge.png" alt="University of Cambridge" loading="lazy"></a></li>
+      <li><a class="logo" href="https://www.inalco.fr" target="_blank" rel="noopener"><img src="assets/img/logos/ertim-inalco.png" alt="ERTIM, Inalco" loading="lazy"></a></li>
+      <li><a class="logo" href="https://quechuabase.org" target="_blank" rel="noopener"><img src="assets/img/logos/quechuabase.png" alt="QuechuaBase" loading="lazy"></a></li>
+      <!-- <li><a class="logo" href="https://commonvoice.mozilla.org" target="_blank" rel="noopener">TODO: logo file<span class="wordmark">Mozilla Common Voice</span></a></li> -->
+      <li><a class="logo" href="https://portal.unap.edu.pe/" target="_blank" rel="noopener"><img src="assets/img/logos/unap.png" alt="Universidad Nacional del Altiplano, Puno" loading="lazy"></a></li>
+      <li><a class="logo logo-text" href="https://regionpuno.gob.pe/" target="_blank" rel="noopener"><img src="assets/img/logos/gore-puno.png" alt="" loading="lazy"><span class="wordmark">Gobierno Regional<br>de Puno</span></a></li>
+      <li><span class="logo"><!-- TODO: logo file --><span class="wordmark">Illariy Ch'aska</span></span></li>
+    </ul>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="card" aria-label="News">
+    <div class="header">News</div>
+    <ul>
+      <li><span class="date">2026-12-10</span><span class="item">Website live and <a href="#">registration open</a>. Read the <a href="track1.html">Track 1</a> and <a href="track2.html">Track 2</a> rules.</span></li>
+      <li><span class="date">2026-12-10</span><span class="item">Baselines: <a href="https://github.com/QuechuaBase/asr-puno-quechua" target="_blank" rel="noopener">ASR</a> and <a href="https://github.com/QuechuaBase/tts-puno-quechua" target="_blank" rel="noopener">TTS</a> code and models on GitHub.</span></li>
+      <li><span class="date">2026-12-08</span><span class="item">Rimay is pre-selected as a challenge of <a href="https://interspeech2027.org/" target="_blank" rel="noopener">Interspeech 2027</a>.</span></li>
+      <li><span class="date">2026-10</span><span class="item">The pilot, the <a href="https://quechuabase.github.io/SimBigASR2026/" target="_blank" rel="noopener">SIMBig 2026 Shared Task</a>, drew 35 teams from 14 countries.</span></li>
+    </ul>
+  </section>
+
+  <!-- Motivation -->
+  <section id="call">
+    <h2>Call for participation</h2>
+    <p>Puno Quechua (ISO 639-3: <a href="https://iso639-3.sil.org/code/qxp" target="_blank" rel="noopener">qxp</a>) is spoken in the Puno region of Peru. Most speakers read and write
+      Spanish, not Quechua, so speech is the natural way into digital content: speech recognition lets
+      people create and search content with their voice, and speech synthesis lets them listen to it.</p>
+    <p>Between January 2025 and March 2026, a community-led campaign with the <a href="https://portal.unap.edu.pe/" target="_blank" rel="noopener">National University of
+      Altiplano</a>, the <a href="https://regionpuno.gob.pe/" target="_blank" rel="noopener">Puno Regional Government</a> and the association Illariy Ch'aska recorded about
+      <b>70 hours of Puno Quechua</b> on Mozilla Common Voice, released under CC0-1.0.</p>
+    <p>The Rimay Challenge turns this corpus into a public benchmark. It adds <b>new blind test data</b>
+      from speakers who are not in the training data, reports results by speech type, gender and age,
+      and returns the results to the community that recorded the data. It follows the Interspeech 2027
+      theme, <i>Speech, Society, and Minorities</i>.</p>
+    <p class="muted small">Rimay means “to speak” in Quechua.</p>
+  </section>
+
+  <!-- Tracks -->
+  <section id="tracks">
+    <h2>Tracks</h2>
+    <p>Teams from academia, industry and the community may enter one or both tracks. Any public data or
+      pretrained model may be used if it is declared in the system description paper.</p>
+    <div class="tracks">
+      <div class="card track">
+        <span class="label">Track 1</span>
+        <h3>Automatic speech recognition</h3>
+        <p>Transcribe read and spontaneous Puno Quechua from unseen speakers.</p>
+        <dl>
+          <dt>Input</dt><dd>about 5 h of blind test audio</dd>
+          <dt>Output</dt><dd>one normalised transcript per clip</dd>
+          <dt>Ranking</dt><dd>WER on the full blind set</dd>
+          <dt>Also</dt><dd>CER, WER per speech type, gender and age</dd>
+        </dl>
+        <a href="track1.html">Track 1 details →</a>
+      </div>
+      <div class="card track">
+        <span class="label">Track 2</span>
+        <h3>Text-to-speech</h3>
+        <p>Build natural, intelligible and anonymised Puno Quechua voices.</p>
+        <dl>
+          <dt>Input</dt><dd>about 200 hidden sentences</dd>
+          <dt>Output</dt><dd>one female and one male synthetic voice</dd>
+          <dt>Ranking</dt><dd>mean rank on intelligibility (CER) and naturalness (UTMOS)</dd>
+          <dt>Also</dt><dd>NISQA, per-voice scores, listening test</dd>
+        </dl>
+        <a href="track2.html">Track 2 details →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data -->
+  <section id="data">
+    <h2>Data</h2>
+    <p>Training data is public on the Mozilla Data Collective (CC0-1.0). Create an account and accept the
+      data usage agreement: no re-identification of speakers, no redistribution.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Set</th><th>Size</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Common Voice Scripted Speech 27, Puno Quechua</td><td>34.88 h, 25,423 clips, 81 speakers</td><td>Training, Tracks 1 and 2</td></tr>
+          <tr><td>Common Voice Spontaneous Speech 5, Puno Quechua</td><td>35.41 h, 7,305 clips, 110 speakers</td><td>Training, Tracks 1 and 2</td></tr>
+          <tr><td>RimayASR <span class="muted">(blind)</span></td><td>about 5 h, scripted and spontaneous</td><td>Track 1 test</td></tr>
+          <tr><td>RimayTTS <span class="muted">(blind)</span></td><td>about 200 sentences</td><td>Track 2 test</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Both scripted and spontaneous speech may be used for <b>both tracks</b>. Teams may define <b>their own
+      train and dev splits</b> to better represent the data; describe them in your paper. For comparability, the
+      organisers also publish the speaker-disjoint train and dev lists used by the baselines, with checksums.</p>
+    <p class="small muted">Blind-set speakers do not appear in Common Voice; the set is balanced by gender and includes
+      speakers over 50. The blind sets go to registered teams on 13 January 2027.</p>
+  </section>
+
+  <!-- Baselines -->
+  <section id="baselines">
+    <h2>Baselines</h2>
+    <p>Baselines come with training, inference and scoring code. Reference results are on the public Common Voice
+      test split; the organisers re-score them on the blind set, marked and unranked.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Track</th><th>Baseline</th><th>Reference result</th><th>Code</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>XLS-R 300M with continued pre-training on corpus audio, fine-tuned on scripted and spontaneous speech</td><td>WER 11.6 read, 16.0 spontaneous</td><td rowspan="2"><a href="https://github.com/QuechuaBase/asr-puno-quechua" target="_blank" rel="noopener">asr-puno-quechua</a></td></tr>
+          <tr><td>1</td><td>omniASR_LLM_300M, zero-shot</td><td>WER 22.4 read, 20.5 spontaneous</td></tr>
+          <tr><td>2</td><td>VITS (Coqui TTS) trained on scripted speech, four anonymised female voices from speaker-embedding cluster centroids</td><td>NISQA MOS 2.98 to 4.30 per voice</td><td><a href="https://github.com/QuechuaBase/tts-puno-quechua" target="_blank" rel="noopener">tts-puno-quechua</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+<p class="notice"><b>Note on the omniASR family.</b> Omnilingual ASR models may have seen Common Voice Puno Quechua, including the scripted-speech prompt texts, during pre-training. With these models it is hard to guarantee a text-disjoint evaluation on Common Voice splits, so results there may be optimistic. The blind test is not affected: its scripted sentences do not appear in Common Voice. Teams using omniASR models should say so in their paper.</p>
+    <p class="small muted">The official scoring scripts, text normaliser, submission validators and voice-safety check are released with the baselines.</p>
+  </section>
+
+  <!-- References -->
+  <section id="references">
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Elwin Huaman, Wendi Huaman, Jorge Luis Huaman, Ninfa Quispe.
+        <a href="https://doi.org/10.1007/978-3-032-20322-9_13" target="_blank" rel="noopener"><b>Quechua Speech Datasets in Common Voice: The Case of Puno Quechua.</b></a>
+        Information Management and Big Data (SIMBig 2025), Communications in Computer and Information Science,
+        Springer, 2026, pp. 184–193.
+        <a class="ref-link" href="https://doi.org/10.1007/978-3-032-20322-9_13" target="_blank" rel="noopener">DOI</a></li>
+      <li>Elwin Huaman, Adrian Gamarra Lafuente, Johanna Cordova, Anna Korhonen.
+        <a href="https://aclanthology.org/2026.americasnlp-6.13/" target="_blank" rel="noopener"><b>Building community-centred NLP resources for Puno Quechua.</b></a>
+        Proceedings of the Sixth Workshop on NLP for Indigenous Languages of the Americas (AmericasNLP 2026),
+        ACL, pp. 147–152.
+        <a class="ref-link" href="https://aclanthology.org/2026.americasnlp-6.13/" target="_blank" rel="noopener">ACL Anthology</a>
+        <a class="ref-link" href="https://doi.org/10.18653/v1/2026.americasnlp-6.13" target="_blank" rel="noopener">DOI</a></li>
+      <li>Johanna Cordova, Ilaine Wang, Jocelyn Zaruma, Oumaya Chelbi, Alexis Malderez, Elwin Huaman.
+        <a href="https://hal.science/hal-05624964" target="_blank" rel="noopener"><b>Creating Small ASR Models For Low-resource Languages From Similar Languages: The Cases Of Betawi and Puno Quechua.</b></a>
+        Preprint, 2026.
+        <a class="ref-link" href="https://hal.science/hal-05624964" target="_blank" rel="noopener">HAL</a></li>
+    </ol>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <span>Rimay Challenge · Interspeech 2027</span>
+    <span><a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+  </div>
+</footer>
+</body>
+</html>

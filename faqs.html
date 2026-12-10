@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQs · Rimay Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="index.html">Rimay Challenge</a>
+    <nav class="site-nav" aria-label="Main">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="Open menu">
+      <label for="nav-trigger" class="menu-icon" aria-hidden="true">☰</label>
+      <div class="trigger">
+        <a href="index.html">About</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="track1.html">Track 1</a>
+        <a href="track2.html">Track 2</a>
+        <a href="faqs.html" aria-current="page">FAQs</a>
+        <a href="about-us.html">About Us</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrapper">
+<h1 style="font-size:2rem;font-weight:700;letter-spacing:-0.5px;margin:34px 0 6px">FAQs</h1>
+<details><summary>May we use data from other Quechua varieties or large multilingual models?</summary><p>Yes. Any public data or pretrained model is allowed in both tracks if you declare it in your paper.</p></details>
+<details><summary>May we use both scripted and spontaneous speech, and our own splits?</summary><p>Yes. Both Common Voice sets may be used for both tracks, and you may define your own train and dev splits to better represent the data. Describe them in your paper. The baseline splits are published for comparability.</p></details>
+<details><summary>Can we use omniASR models?</summary><p>Yes, if declared. Note that Omnilingual ASR models may have seen Common Voice Puno Quechua, including the scripted prompt texts, in pre-training, so a text-disjoint evaluation on Common Voice splits is hard to guarantee with them. The blind test is not affected.</p></details>
+<details><summary>May we use the public Common Voice test split for training?</summary><p>To be confirmed by the organisers.</p></details>
+<details><summary>Can we look at the test audio?</summary><p>No. Test data must be processed automatically. Manual inspection, labelling or adaptation on test data is not allowed.</p></details>
+<details><summary>What counts as an anonymised voice?</summary><p>A synthetic voice that cannot be traced to an individual contributor. The baseline builds voices from cluster centroids of speaker embeddings and discards centroids too close to a real speaker. Other methods are allowed if declared. Every voice must pass the published voice-safety check.</p></details>
+<details><summary>Do we have to submit a paper?</summary><p>Yes, to be ranked. The paper is submitted to Interspeech 2027 by 9 February 2027 and reviewed in the regular process. Final inclusion of the challenge in the programme depends on the number of accepted papers, so every submitted paper matters.</p></details>
+<details><summary>Is there a registration fee?</summary><p>No, registration is free.</p></details>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <span>Rimay Challenge · Interspeech 2027</span>
+    <span><a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+  </div>
+</footer>
+</body>
+</html>
