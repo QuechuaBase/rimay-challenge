@@ -16,9 +16,8 @@
   <div class="wrapper">
     <a class="site-title" href="index.html">Rimay Challenge</a>
     <nav class="site-nav" aria-label="Main">
-      <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="Open menu">
-      <label for="nav-trigger" class="menu-icon" aria-hidden="true">☰</label>
-      <div class="trigger">
+      <button type="button" class="menu-icon" aria-expanded="false" aria-controls="site-menu" hidden><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+      <div class="trigger" id="site-menu">
         <a href="index.html">About</a>
         <a href="timeline.html" aria-current="page">Timeline</a>
         <a href="track1.html">Track 1</a>
@@ -32,31 +31,65 @@
 
 <main id="main">
 <div class="wrapper">
-<h1 style="font-size:2rem;font-weight:700;letter-spacing:-0.5px;margin:34px 0 6px">Timeline</h1>
-<p class="muted">All deadlines are 23:59 Anywhere on Earth. Changes are announced to registered teams and in the news on the home page.</p>
-<ol class="timeline vertical" aria-label="Timeline">
-  <li><time datetime="2026-12-08">8 Dec 2026</time><span class="label">Challenge pre-selection notification</span></li>
-  <li><time datetime="2026-12-10">10 Dec 2026</time><span class="label">Website and <a href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">registration</a> open. Rules, frozen train and dev splits, baselines, scoring scripts, text normaliser and voice-safety threshold released</span></li>
-  <li><time datetime="2026-12-17">17 Dec 2026</time><span class="label">Open orientation hour, 17:00 to 18:00 UTC, online (<a href="https://calendar.google.com/calendar/event?action=TEMPLATE&amp;tmeid=MnNwa3Z2YmNsbm05Z2lwZ21lZTR2ZHZybmsgZWx3aW5saHFAbQ&amp;tmsrc=elwinlhq%40gmail.com" target="_blank" rel="noopener">add to calendar</a> · <a href="https://forms.gle/ztQY5wR35bVyjGNb9" target="_blank" rel="noopener">sign up</a>)</span></li>
-  <li><time datetime="2027-01-11">11 Jan 2027</time><span class="label">Registration closes</span></li>
-  <li><time datetime="2027-01-13">13 Jan 2027</time><span class="label">Blind test released: Track 1 audio and Track 2 sentence list</span></li>
-  <li><time datetime="2027-01-19">19 Jan 2027</time><span class="label">Interspeech 2027 submission system opens</span></li>
-  <li><time datetime="2027-01-31">31 Jan 2027</time><span class="label">Submissions due: Track 1 transcripts and Track 2 synthesised audio</span></li>
-  <li><time datetime="2027-02-05">5 Feb 2027</time><span class="label">Results emailed to participants</span></li>
-  <li><time datetime="2027-02-09">9 Feb 2027</time><span class="label">Interspeech 2027 paper deadline: system description papers and challenge overview paper</span></li>
-  <li><time datetime="2027-02-16">16 Feb 2027</time><span class="label">Paper update deadline</span></li>
-  <li><time datetime="2027-03">Mar 2027</time><span class="label">Public leaderboard and TTS human evaluation</span></li>
-  <li><time datetime="2027-06-02">2 Jun 2027</time><span class="label">Interspeech 2027 acceptance notification</span></li>
-  <li><time datetime="2027-08-29">29 Aug to 2 Sep 2027</time><span class="label">Challenge session at Interspeech 2027, São Paulo: results and awards</span></li>
-  <li><time datetime="2027-09-03">After Interspeech</time><span class="label">Results presented to the community in Puno, in Quechua and Spanish</span></li>
+<h1 class="page-title">Timeline</h1>
+
+<!-- Filled in by assets/js/site.js from the first upcoming item marked data-kind="deadline" -->
+<div id="next-deadline" class="next-card" hidden aria-live="polite"></div>
+
+<p class="aoe-note">All deadlines are <b>23:59 Anywhere on Earth</b> (AoE, UTC−12), the last time zone where the day ends.</p>
+
+<div class="timeline-groups" data-timeline-scope>
+
+<section aria-labelledby="ph-register">
+<h2 id="ph-register" class="phase">Register and prepare <span>Dec 2026 – Jan 2027</span></h2>
+<ol class="timeline vertical">
+  <li><time datetime="2026-12-08">8 Dec</time><span class="label">Rimay pre-selected as an Interspeech 2027 challenge</span></li>
+  <li><time datetime="2026-12-10">10 Dec</time><span class="label"><a href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">Registration</a> opens. Released:
+    <span class="sub"><a href="track1.html">Track 1 rules</a> · <a href="track2.html">Track 2 rules</a> · <a href="index.html#data">data and splits</a> · <a href="index.html#baselines">baselines and scoring</a></span></span></li>
+  <li data-end="2026-12-17T18:00:00Z"><time datetime="2026-12-17T17:00:00Z">17 Dec</time><span class="label">Open orientation hour, online, 17:00 to 18:00 UTC
+    <span class="sub"><a href="https://forms.gle/ztQY5wR35bVyjGNb9" target="_blank" rel="noopener">Sign up</a> · <a href="https://calendar.google.com/calendar/event?action=TEMPLATE&amp;tmeid=MnNwa3Z2YmNsbm05Z2lwZ21lZTR2ZHZybmsgZWx3aW5saHFAbQ&amp;tmsrc=elwinlhq%40gmail.com" target="_blank" rel="noopener">add to calendar</a></span></span></li>
+  <li class="deadline" data-kind="deadline" data-title="Registration closes" data-cta="https://forms.gle/xa5nWQWjETztNzi47" data-cta-label="Register your team"><time datetime="2027-01-11">11 Jan</time><span class="label"><span class="tag tag-deadline">Your deadline</span><a href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">Registration</a> closes</span></li>
 </ol>
+</section>
+
+<section aria-labelledby="ph-compete">
+<h2 id="ph-compete" class="phase">Compete <span>Jan – Mar 2027</span></h2>
+<ol class="timeline vertical">
+  <li><time datetime="2027-01-13">13 Jan</time><span class="label">Blind test sent to registered teams: Track 1 audio, Track 2 sentence list</span></li>
+  <li class="deadline" data-kind="deadline" data-title="Submissions due"><time datetime="2027-01-31">31 Jan</time><span class="label"><span class="tag tag-deadline">Your deadline</span>Submissions due: Track 1 transcripts, Track 2 synthesised audio (at most three submissions per track)</span></li>
+  <li><time datetime="2027-02-05">5 Feb</time><span class="label">Results emailed to each team</span></li>
+  <li><time datetime="2027-03-31">By 31 Mar</time><span class="label">Public leaderboard and TTS listening test with native speakers</span></li>
+</ol>
+</section>
+
+<section aria-labelledby="ph-papers">
+<h2 id="ph-papers" class="phase">Papers <span>Jan – Jun 2027</span></h2>
+<ol class="timeline vertical">
+  <li><time datetime="2027-01-19">19 Jan</time><span class="label"><span class="tag tag-is">Interspeech</span>Interspeech 2027 submission system opens</span></li>
+  <li class="deadline" data-kind="deadline" data-title="Interspeech paper deadline"><time datetime="2027-02-09">9 Feb</time><span class="label"><span class="tag tag-deadline">Your deadline</span>System description paper due. A paper is required to be ranked <span class="sub">Start writing before your results arrive on 5 Feb</span></span></li>
+  <li class="deadline" data-kind="deadline" data-title="Paper update deadline"><time datetime="2027-02-16">16 Feb</time><span class="label"><span class="tag tag-deadline">Your deadline</span>Paper update deadline <span class="sub">You can revise a paper submitted by 9 Feb</span></span></li>
+  <li><time datetime="2027-06-02">2 Jun</time><span class="label"><span class="tag tag-is">Interspeech</span>Acceptance notification</span></li>
+  <li><time datetime="2027-06-08">8 Jun</time><span class="label"><span class="tag tag-is">Interspeech</span>Final list of Interspeech 2027 challenges published</span></li>
+  <li class="deadline" data-kind="deadline" data-title="Camera-ready deadline"><time datetime="2027-06-09">9 Jun</time><span class="label"><span class="tag tag-deadline">Your deadline</span>Camera-ready version of accepted papers</span></li>
+</ol>
+</section>
+
+<section aria-labelledby="ph-conference">
+<h2 id="ph-conference" class="phase">Interspeech and the community <span>Aug 2027 onwards</span></h2>
+<ol class="timeline vertical">
+  <li data-end="2027-09-02"><span class="date"><time datetime="2027-08-29">29 Aug</time> to <time datetime="2027-09-02">2 Sep</time></span><span class="label">Challenge session at <a href="https://interspeech2027.org/" target="_blank" rel="noopener">Interspeech 2027</a>, São Paulo: results and awards</span></li>
+  <li data-end="2027-12-31"><span class="date">After Interspeech</span><span class="label">Results presented to the community in Puno, in Quechua and Spanish</span></li>
+</ol>
+</section>
+
+</div>
 </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrapper">
     <span>Rimay Challenge · Interspeech 2027</span>
-    <span><a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+    <span><a href="rules.html">Rules</a> · <a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
   </div>
 </footer>
 </body>

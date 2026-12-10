@@ -17,9 +17,8 @@
   <div class="wrapper">
     <a class="site-title" href="index.html">Rimay Challenge</a>
     <nav class="site-nav" aria-label="Main">
-      <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="Open menu">
-      <label for="nav-trigger" class="menu-icon" aria-hidden="true">☰</label>
-      <div class="trigger">
+      <button type="button" class="menu-icon" aria-expanded="false" aria-controls="site-menu" hidden><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+      <div class="trigger" id="site-menu">
         <a href="index.html" aria-current="page">About</a>
         <a href="timeline.html">Timeline</a>
         <a href="track1.html">Track 1</a>
@@ -114,7 +113,7 @@
   <section id="tracks">
     <h2>Tracks</h2>
     <p>Teams from academia, industry and the community may enter one or both tracks. Any public data or
-      pretrained model may be used if it is declared in the system description paper.</p>
+      pretrained model may be used if it is declared in the system description paper. See the <a href="rules.html">challenge rules</a>.</p>
     <div class="tracks">
       <div class="card track">
         <span class="label">Track 1</span>
@@ -122,7 +121,7 @@
         <p>Transcribe read and spontaneous Puno Quechua from unseen speakers.</p>
         <dl>
           <dt>Input</dt><dd>about 5 h of blind test audio</dd>
-          <dt>Output</dt><dd>one normalised transcript per clip</dd>
+          <dt>Output</dt><dd>one normalised transcript per utterance</dd>
           <dt>Ranking</dt><dd>WER on the full blind set</dd>
           <dt>Also</dt><dd>CER, WER per speech type, gender and age</dd>
         </dl>
@@ -213,7 +212,7 @@
 <footer class="site-footer">
   <div class="wrapper">
     <span>Rimay Challenge · Interspeech 2027</span>
-    <span><a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+    <span><a href="rules.html">Rules</a> · <a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
   </div>
 </footer>
 </body>

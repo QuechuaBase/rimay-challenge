@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="Track 2 of the Rimay Challenge: anonymised text-to-speech for Puno Quechua, Interspeech 2027.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Track 2: Text-to-speech · Rimay Challenge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +17,8 @@
   <div class="wrapper">
     <a class="site-title" href="index.html">Rimay Challenge</a>
     <nav class="site-nav" aria-label="Main">
-      <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="Open menu">
-      <label for="nav-trigger" class="menu-icon" aria-hidden="true">☰</label>
-      <div class="trigger">
+      <button type="button" class="menu-icon" aria-expanded="false" aria-controls="site-menu" hidden><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+      <div class="trigger" id="site-menu">
         <a href="index.html">About</a>
         <a href="timeline.html">Timeline</a>
         <a href="track1.html">Track 1</a>
@@ -32,41 +32,108 @@
 
 <main id="main">
 <div class="wrapper">
-<h1 style="font-size:2rem;font-weight:700;letter-spacing:-0.5px;margin:34px 0 6px">Track 2: Text-to-speech</h1>
-<p class="muted">Build natural, intelligible and anonymised Puno Quechua voices.</p>
-<h2>Task</h2>
+<h1 class="page-title">Track 2: Text-to-speech</h1>
+<p class="lead">Build natural, intelligible and anonymised Puno Quechua voices.</p>
+
+<div class="card at-a-glance">
+  <span class="kicker">Key facts</span>
+  <dl>
+    <dt>Training data</dt><dd>Common Voice Scripted 27 and Spontaneous 5, about 70 h, CC0</dd>
+    <dt>Test data</dt><dd>RimayTTS, about 200 sentences as text only, sent to registered teams on 13 Jan 2027</dd>
+    <dt>Output</dt><dd>At least one female and one male synthetic, anonymised voice; one WAV file per sentence and voice</dd>
+    <dt>Ranking</dt><dd>Mean of the rank on intelligibility (CER, lower is better) and on naturalness (UTMOS, higher is better)</dd>
+    <dt>Baseline</dt><dd>VITS with four anonymised female voices</dd>
+    <dt>Submissions</dt><dd>Up to 3, by 31 Jan 2027, 23:59 AoE</dd>
+  </dl>
+  <div class="buttons left">
+    <a class="btn primary" href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">Register <small>· by 11 Jan</small></a>
+    <a class="btn" href="#data">Get the data</a>
+    <a class="btn" href="#baselines">Baseline</a>
+  </div>
+</div>
+
+<ol class="timeline" aria-label="Key dates for this track" style="--n:4">
+  <li data-kind="deadline"><time datetime="2027-01-11">11 Jan</time><span class="label">Register</span></li>
+  <li><time datetime="2027-01-13">13 Jan</time><span class="label">Test data sent</span></li>
+  <li data-kind="deadline"><time datetime="2027-01-31">31 Jan</time><span class="label">Submit audio</span></li>
+  <li data-kind="deadline"><time datetime="2027-02-09">9 Feb</time><span class="label">Paper due</span></li>
+</ol>
+<p class="small muted timeline-note">All deadlines 23:59 AoE · <a href="timeline.html">Full timeline →</a></p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#task">Task</a><a href="#data">Data</a><a href="#submission">Submission</a><a href="#evaluation">Evaluation</a><a href="#baselines">Baselines</a><a href="#rules">Rules</a>
+</nav>
+
+<h2 id="task">Task</h2>
 <ul>
-  <li>Synthesise a hidden list of about 200 Puno Quechua sentences (RimayTTS), released as text only. Half are new scripted prompts, half are transcripts of new spontaneous recordings; together they cover every phoneme, including ejectives, aspirates and uvular stops.</li>
-  <li>Training data: any public data or model, if declared. Both Common Voice sets (scripted and spontaneous) may be used, with splits of your choice.</li>
-  <li>Submit at least one female and one male voice. Each voice must be synthetic and anonymised so that it cannot be traced to an individual contributor, and must pass the published voice-safety check.</li>
-  <li>Output: one 16-bit WAV file per sentence and voice, at 22.05 kHz or higher. All audio is loudness-normalised before evaluation.</li>
+  <li>Synthesise a hidden list of about 200 Puno Quechua sentences (RimayTTS), released as text only.</li>
+  <li>Half are new scripted prompts and half are transcripts of new spontaneous recordings. Together they cover every phoneme of Puno Quechua, including ejectives, aspirates and uvular stops.</li>
+  <li>Any public data or pretrained model may be used if it is declared in your paper.</li>
 </ul>
-<h2>Evaluation</h2>
+
+<h3>Voices</h3>
 <ul>
-  <li><b>Intelligibility:</b> ASR-based CER of the synthesised audio against the input text, with the Track 1 XLS-R baseline.</li>
-  <li><b>Naturalness:</b> UTMOS predicted mean opinion score (1 to 5).</li>
-  <li><b>Primary ranking:</b> mean of the rank on intelligibility and the rank on naturalness.</li>
-  <li><b>Secondary:</b> NISQA predicted MOS; CER from a second ASR system. All scores per voice.</li>
-  <li><b>Human evaluation:</b> a MOS test with native Puno Quechua listeners on the top systems, reported in March 2027.</li>
+  <li>Submit at least one female and one male voice.</li>
+  <li>Each voice must be synthetic and anonymised, so that it cannot be traced to an individual contributor. It may be built
+    from clustered speaker embeddings, as in the baseline, or by another declared method.</li>
+  <li>Each voice must pass the voice-safety check: its similarity to every training contributor must stay below a published
+    threshold. Model, threshold and self-check script: <span class="tba">To be announced</span></li>
 </ul>
-<h2>Baseline</h2>
-<p>VITS (Coqui TTS) trained on scripted speech, with four anonymised female voices built from cluster centroids of speaker embeddings (NISQA MOS 2.98 to 4.30 per voice). Code and models: <a href="https://github.com/QuechuaBase/tts-puno-quechua" target="_blank" rel="noopener">QuechuaBase/tts-puno-quechua</a></p>
-<h2>General rules</h2>
+
+<h2 id="data">Data</h2>
+<div class="table-scroll"><table>
+<caption class="sr-only">Training data</caption>
+<thead><tr><th>Set</th><th>Size</th><th>Transcripts</th></tr></thead>
+<tbody>
+<tr><td><a href="https://mozilladatacollective.com/datasets/cmu62ctgp00o9nq07canzmu07" target="_blank" rel="noopener">Common Voice Scripted Speech 27</a></td><td>34.88 h (31.18 h validated), 25,423 utterances, 81 speakers</td><td>Read prompts, curated</td></tr>
+<tr><td><a href="https://mozilladatacollective.com/datasets/cmu60wldk00jcnq07eaxdrdl5" target="_blank" rel="noopener">Common Voice Spontaneous Speech 5</a></td><td>35.41 h (5.18 h validated), 7,305 utterances, 110 speakers</td><td>Community-validated (gold) where available, automatic (silver) otherwise, each marked. Mostly silver transcripts; less suited to TTS training</td></tr>
+</tbody></table></div>
+<p>Both sets are public under CC0-1.0 on the Mozilla Data Collective. Create an account and accept the data usage agreement:
+  no re-identification of speakers, no redistribution. Both sets may be used for both tracks, and you may define your own
+  train and dev splits; describe them in your paper. The speaker-disjoint train and dev lists used by the baselines are
+  published for comparability.</p>
+
+<h2 id="submission">Submission</h2>
 <ul>
-  <li><a href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">Register your team</a> by 11 January 2027. Registration includes acceptance of these rules and of the Mozilla Data Collective data usage agreement.</li>
-  <li>Test audio and test text may not be used for training, adaptation, manual inspection or labelling. Test data must be processed automatically.</li>
-  <li>At most three scored submissions per track. The last valid submission is ranked.</li>
-  <li>To be ranked, submit a system description paper to Interspeech 2027 by 9 February 2027, declaring all training data and pretrained models.</li>
-  <li>Systems with publicly released code and models receive a reproducibility mark on the leaderboard.</li>
-  <li>Systems by the organisers and their labs are marked and not eligible for ranking or awards.</li>
+  <li>One 16-bit WAV file per sentence and voice, at 22.05 kHz or higher, in one archive per submission (expect 150 to 200 MB).</li>
+  <li>All audio is loudness-normalised by the organisers before evaluation.</li>
+  <li>At most three scored submissions. The last valid one is ranked.</li>
+  <li>Deadline: 31 January 2027, 23:59 AoE. Results are emailed to each team on 5 February.</li>
+  <li>Archive layout and file names, submission validator and upload link: <span class="tba">To be announced</span></li>
 </ul>
+
+<h2 id="evaluation">Evaluation</h2>
+<ul>
+  <li><b>Intelligibility:</b> character error rate (CER) of the synthesised audio against the input text, measured with the Track 1 XLS-R baseline. Lower is better.</li>
+  <li><b>Naturalness:</b> UTMOS predicted mean opinion score, from 1 to 5. Higher is better.</li>
+  <li><b>Primary ranking:</b> the mean of a system's rank on intelligibility and its rank on naturalness.</li>
+  <li><b>Also reported:</b> NISQA predicted MOS; CER from a second ASR system. All scores per voice.</li>
+  <li><b>Human evaluation:</b> a listening test with native Puno Quechua listeners on the top systems, reported in March 2027.</li>
+</ul>
+<p class="small muted">New to these metrics? See the <a href="rules.html#glossary">glossary</a>.</p>
+
+<h2 id="baselines">Baseline</h2>
+<p>VITS (Coqui TTS) trained on scripted speech, with four anonymised female voices built from cluster centroids of speaker
+  embeddings. NISQA MOS 2.98 to 4.30 per voice.</p>
+<p>Code and models: <a href="https://github.com/QuechuaBase/tts-puno-quechua" target="_blank" rel="noopener">QuechuaBase/tts-puno-quechua</a></p>
+
+<h2 id="rules">Rules</h2>
+<p>The <a href="rules.html">challenge rules</a> apply to both tracks. In short: <a href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">register</a> by 11 January 2027;
+  process test data automatically only; at most three scored submissions per track; a system description paper is required to be ranked.</p>
+<p><a href="rules.html">All challenge rules and glossary →</a></p>
+
+<nav class="pager" aria-label="More pages">
+  <a href="track1.html">← Track 1: Speech recognition</a>
+  <span><a href="faqs.html">FAQs</a> · <a href="timeline.html">Timeline</a></span>
+  <a href="faqs.html">FAQs →</a>
+</nav>
 </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrapper">
     <span>Rimay Challenge · Interspeech 2027</span>
-    <span><a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+    <span><a href="rules.html">Rules</a> · <a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
   </div>
 </footer>
 </body>

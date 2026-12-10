@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Rules and glossary of the Rimay Challenge, Interspeech 2027.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules and glossary · Rimay Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="index.html">Rimay Challenge</a>
+    <nav class="site-nav" aria-label="Main">
+      <button type="button" class="menu-icon" aria-expanded="false" aria-controls="site-menu" hidden><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+      <div class="trigger" id="site-menu">
+        <a href="index.html">About</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="track1.html">Track 1</a>
+        <a href="track2.html">Track 2</a>
+        <a href="faqs.html">FAQs</a>
+        <a href="about-us.html">About Us</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrapper">
+<h1 class="page-title">Rules and glossary</h1>
+<p class="lead">These rules apply to both tracks. Track details are on the <a href="track1.html">Track 1</a> and <a href="track2.html">Track 2</a> pages.</p>
+
+<h2 id="rules">Challenge rules</h2>
+<ol class="rules">
+  <li><a href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">Register your team</a> by 11 January 2027, 23:59 AoE. Registration includes acceptance of these rules and of the Mozilla Data Collective data usage agreement: no re-identification of speakers, no redistribution of the data.</li>
+  <li>Teams from academia, industry and the community are welcome. A team may enter one or both tracks.</li>
+  <li>Test data (Track 1 audio, Track 2 sentences) may not be used for training, adaptation, manual inspection or labelling. It must be processed automatically.</li>
+  <li>At most three scored submissions per track. The last valid submission is ranked.</li>
+  <li>To be ranked, submit a system description paper to Interspeech 2027 by 9 February 2027, declaring all training data and pretrained models used.</li>
+  <li>Systems with publicly released code and models receive a reproducibility mark on the leaderboard.</li>
+  <li>Systems by the organisers and their labs are marked and not eligible for ranking or awards.</li>
+</ol>
+
+<h2 id="glossary">Glossary</h2>
+<dl class="glossary">
+  <dt>AoE</dt><dd>Anywhere on Earth (UTC−12). A deadline is open until its date has ended everywhere in the world.</dd>
+  <dt>Blind test set</dt><dd>New recordings held by the organisers and sent to registered teams on 13 January 2027. Its speakers are not in the training data.</dd>
+  <dt>WER</dt><dd>Word error rate: the share of words wrongly substituted, deleted or inserted in a transcript. Lower is better.</dd>
+  <dt>CER</dt><dd>Character error rate: the same measure counted on characters. Lower is better.</dd>
+  <dt>MOS</dt><dd>Mean opinion score: how natural speech sounds, from 1 (bad) to 5 (excellent), as judged by listeners.</dd>
+  <dt>UTMOS</dt><dd>A neural model that predicts MOS automatically. Higher is better.</dd>
+  <dt>NISQA</dt><dd>Another neural model that predicts speech quality as a MOS. Higher is better.</dd>
+  <dt>Gold and silver transcripts</dt><dd>Gold transcripts were checked by community members; silver transcripts were generated automatically.</dd>
+  <dt>Speaker-disjoint</dt><dd>No speaker appears in more than one split, so systems are tested on voices they have not heard.</dd>
+  <dt>Voice-safety check</dt><dd>A test that a synthetic voice is not too similar to any real contributor in the training data.</dd>
+</dl>
+
+<nav class="pager" aria-label="More pages">
+  <a href="track2.html">← Track 2: Text-to-speech</a>
+  <span><a href="faqs.html">FAQs</a> · <a href="timeline.html">Timeline</a></span>
+  <a href="faqs.html">FAQs →</a>
+</nav>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <span>Rimay Challenge · Interspeech 2027</span>
+    <span><a href="rules.html">Rules</a> · <a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+  </div>
+</footer>
+</body>
+</html>

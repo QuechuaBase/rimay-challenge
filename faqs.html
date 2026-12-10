@@ -16,9 +16,8 @@
   <div class="wrapper">
     <a class="site-title" href="index.html">Rimay Challenge</a>
     <nav class="site-nav" aria-label="Main">
-      <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="Open menu">
-      <label for="nav-trigger" class="menu-icon" aria-hidden="true">☰</label>
-      <div class="trigger">
+      <button type="button" class="menu-icon" aria-expanded="false" aria-controls="site-menu" hidden><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
+      <div class="trigger" id="site-menu">
         <a href="index.html">About</a>
         <a href="timeline.html">Timeline</a>
         <a href="track1.html">Track 1</a>
@@ -32,7 +31,7 @@
 
 <main id="main">
 <div class="wrapper">
-<h1 style="font-size:2rem;font-weight:700;letter-spacing:-0.5px;margin:34px 0 6px">FAQs</h1>
+<h1 class="page-title">FAQs</h1>
 <details><summary>May we use data from other Quechua varieties or large multilingual models?</summary><p>Yes. Any public data or pretrained model is allowed in both tracks if you declare it in your paper.</p></details>
 <details><summary>May we use both scripted and spontaneous speech, and our own splits?</summary><p>Yes. Both Common Voice sets may be used for both tracks, and you may define your own train and dev splits to better represent the data. Describe them in your paper. The baseline splits are published for comparability.</p></details>
 <details><summary>Can we use omniASR models?</summary><p>Yes, if declared. Note that Omnilingual ASR models may have seen Common Voice Puno Quechua, including the scripted prompt texts, in pre-training, so a text-disjoint evaluation on Common Voice splits is hard to guarantee with them. The blind test is not affected.</p></details>
@@ -48,7 +47,7 @@
 <footer class="site-footer">
   <div class="wrapper">
     <span>Rimay Challenge · Interspeech 2027</span>
-    <span><a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+    <span><a href="rules.html">Rules</a> · <a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
   </div>
 </footer>
 </body>
