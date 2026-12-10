@@ -46,15 +46,15 @@
     <p class="event">Interspeech 2027</p>
     <!-- <p class="where">São Paulo, Brazil · 29 August to 2 September 2027</p> -->
     <div class="buttons">
-      <!-- TODO: replace # with the registration form URL -->
-      <a class="btn primary" href="#">Register your team <small>· by 11 Jan 2027</small></a>
+      <a class="btn primary" href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">Register your team <small>· by 11 Jan 2027</small></a>
       <a class="btn" href="#call">Call for participation</a>
     </div>
   </section>
 
   <!-- Key dates (states set by assets/js/site.js from the dates) -->
-  <ol class="timeline" aria-label="Key dates" style="--n:6">
+  <ol class="timeline" aria-label="Key dates" style="--n:7">
     <li><time datetime="2026-12-10">10 Dec</time><span class="label">Registration opens</span></li>
+    <li><time datetime="2026-12-17">17 Dec</time><span class="label">Orientation hour</span></li>
     <li><time datetime="2027-01-11">11 Jan</time><span class="label">Registration closes</span></li>
     <li><time datetime="2027-01-13">13 Jan</time><span class="label">Blind test released</span></li>
     <li><time datetime="2027-01-31">31 Jan</time><span class="label">Submissions due</span></li>
@@ -86,7 +86,8 @@
   <section id="news" class="card" aria-label="News">
     <div class="header">News</div>
     <ul>
-      <li><span class="date">2026-12-10</span><span class="item">Website live and <a href="#">registration open</a>. Read the <a href="track1.html">Track 1</a> and <a href="track2.html">Track 2</a> rules.</span></li>
+      <li><span class="date">2026-12-10</span><span class="item"><b>Open orientation hour</b> on Thursday 17 December 2026, 17:00 to 18:00 UTC (12:00 Lima, 14:00 São Paulo, 18:00 Paris). Everyone is welcome: <a href="https://forms.gle/ztQY5wR35bVyjGNb9" target="_blank" rel="noopener"><b>sign up</b></a> to get the link · <a href="https://calendar.google.com/calendar/event?action=TEMPLATE&amp;tmeid=MnNwa3Z2YmNsbm05Z2lwZ21lZTR2ZHZybmsgZWx3aW5saHFAbQ&amp;tmsrc=elwinlhq%40gmail.com" target="_blank" rel="noopener">add to calendar</a>.</span></li>
+      <li><span class="date">2026-12-10</span><span class="item">Website live and <a href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">registration open</a>. Read the <a href="track1.html">Track 1</a> and <a href="track2.html">Track 2</a> rules.</span></li>
       <li><span class="date">2026-12-10</span><span class="item">Baselines: <a href="https://github.com/QuechuaBase/asr-puno-quechua" target="_blank" rel="noopener">ASR</a> and <a href="https://github.com/QuechuaBase/tts-puno-quechua" target="_blank" rel="noopener">TTS</a> code and models on GitHub.</span></li>
       <li><span class="date">2026-12-08</span><span class="item">Rimay is pre-selected as a challenge of <a href="https://interspeech2027.org/" target="_blank" rel="noopener">Interspeech 2027</a>.</span></li>
       <li><span class="date">2026-10</span><span class="item">The pilot, the <a href="https://quechuabase.github.io/SimBigASR2026/" target="_blank" rel="noopener">SIMBig 2026 Shared Task</a>, drew 35 teams from 14 countries.</span></li>
@@ -117,7 +118,7 @@
     <div class="tracks">
       <div class="card track">
         <span class="label">Track 1</span>
-        <h3>Automatic speech recognition</h3>
+        <h3>Automatic Speech Recognition (ASR)</h3>
         <p>Transcribe read and spontaneous Puno Quechua from unseen speakers.</p>
         <dl>
           <dt>Input</dt><dd>about 5 h of blind test audio</dd>
@@ -129,7 +130,7 @@
       </div>
       <div class="card track">
         <span class="label">Track 2</span>
-        <h3>Text-to-speech</h3>
+        <h3>Text-to-Speech (TTS)</h3>
         <p>Build natural, intelligible and anonymised Puno Quechua voices.</p>
         <dl>
           <dt>Input</dt><dd>about 200 hidden sentences</dd>
@@ -145,14 +146,14 @@
   <!-- Data -->
   <section id="data">
     <h2>Data</h2>
-    <p>Training data is public on the Mozilla Data Collective (CC0-1.0). Create an account and accept the
+    <p>Training data is public on the <a href="https://mozilladatacollective.com/" target="_blank" rel="noopener">Mozilla Data Collective</a> (CC0-1.0). Create an account and accept the
       data usage agreement: no re-identification of speakers, no redistribution.</p>
     <div class="table-scroll">
       <table>
         <thead><tr><th>Set</th><th>Size</th><th>Use</th></tr></thead>
         <tbody>
-          <tr><td>Common Voice Scripted Speech 27, Puno Quechua</td><td>34.88 h, 25,423 clips, 81 speakers</td><td>Training, Tracks 1 and 2</td></tr>
-          <tr><td>Common Voice Spontaneous Speech 5, Puno Quechua</td><td>35.41 h, 7,305 clips, 110 speakers</td><td>Training, Tracks 1 and 2</td></tr>
+          <tr><td><a href="https://mozilladatacollective.com/datasets/cmu62ctgp00o9nq07canzmu07" target="_blank" rel="noopener">Common Voice Scripted Speech 27, Puno Quechua</a></td><td>34.88 h, 25,423 clips, 81 speakers</td><td>Training, Tracks 1 and 2</td></tr>
+          <tr><td><a href="https://mozilladatacollective.com/datasets/cmu60wldk00jcnq07eaxdrdl5" target="_blank" rel="noopener">Common Voice Spontaneous Speech 5, Puno Quechua</a></td><td>35.41 h, 7,305 clips, 110 speakers</td><td>Training, Tracks 1 and 2</td></tr>
           <tr><td>RimayASR <span class="muted">(blind)</span></td><td>about 5 h, scripted and spontaneous</td><td>Track 1 test</td></tr>
           <tr><td>RimayTTS <span class="muted">(blind)</span></td><td>about 200 sentences</td><td>Track 2 test</td></tr>
         </tbody>
