@@ -88,7 +88,7 @@ a:hover { text-decoration: underline; }
 .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
-.btn small { font-weight: 400; opacity: 0.85; }
+.btn small { font-weight: 400; }
 
 /* Sections */
 section { padding: 8px 0; }
@@ -260,7 +260,7 @@ details p { margin: 10px 0 0; }
   border-radius: 99px; vertical-align: 1px; letter-spacing: 0.02em; }
 .tag-deadline { background: var(--accent); color: #fff; }
 .tag-is { border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
-.timeline.vertical li.done .tag-deadline { background: #9aa3b2; }
+.timeline.vertical li.done .tag-deadline { background: #5f6b7a; }
 
 .aoe-note { font-size: 0.92rem; color: #333; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
   padding: 12px 16px; }
@@ -313,8 +313,8 @@ h2[id] { scroll-margin-top: 110px; }
 .toc a { color: var(--text); margin-right: 16px; }
 .toc a:hover { color: var(--accent-dark); }
 
-.tba { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0 8px; border-radius: 99px;
-  background: #fff4d6; color: #7a5a00; border: 1px solid #ecd48a; vertical-align: 1px; }
+.tba { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0 8px; border-radius: 99px;
+  background: none; color: var(--muted); border: 1px dashed #b5b5b5; vertical-align: 1px; }
 
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -324,8 +324,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .glossary dd { margin: 0; color: #333; }
 @media (max-width: 520px) { .glossary { grid-template-columns: 1fr; gap: 0; } .glossary dd { margin-bottom: 10px; } }
 
-.pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 40px; padding-top: 16px;
-  border-top: 1px solid var(--line); font-size: 0.95rem; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pager a { display: flex; flex-direction: column; padding: 8px 4px; font-weight: 600; }
+.pager a small { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+.pager-next { text-align: right; margin-left: auto; }
 
 /* Contrast: links on light-blue backgrounds use the darker blue (WCAG AA) */
 .notice a, .site-nav a[aria-current="page"], .site-nav a:hover { color: var(--accent-dark); }
@@ -336,3 +338,58 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
   .card, .aoe-note, details { box-shadow: none; border: 1px solid #ccc; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; word-break: break-all; }
 }
+
+/* ---------------------------------------------------------------- Track pages v3 */
+html { scroll-padding-top: 120px; }
+/* Links inside running text are underlined, not only coloured (WCAG 1.4.1) */
+main :is(p, li, dd, td, aside) a:not(.btn):not(.logo) { text-decoration: underline; text-underline-offset: 2px; }
+#news a, .refs a { text-decoration: none; }
+#news a:hover, .refs a:hover { text-decoration: underline; }
+
+.track-kicker { margin: 34px 0 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent-dark); }
+.track-kicker + .page-title { margin-top: 4px; }
+
+h2.kicker { margin: 0 0 8px; font-size: 0.75rem; }
+.at-a-glance .timeline { margin: 16px 0 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+.at-a-glance .timeline-note { text-align: left; margin-bottom: 14px; }
+.next-steps { margin-top: 16px; padding: 14px 20px; }
+.next-steps ol { margin: 0; padding-left: 20px; }
+.next-steps li { margin-bottom: 6px; }
+.downloads { margin: 4px 0 14px; }
+
+/* Key/value lists for Submission and Evaluation */
+.spec { display: grid; grid-template-columns: 9rem 1fr; gap: 8px 16px; margin: 0 0 14px; }
+.spec dt { font-weight: 600; }
+.spec dd { margin: 0; }
+@media (max-width: 520px) { .spec { grid-template-columns: 1fr; gap: 0; } .spec dd { margin-bottom: 10px; } }
+.cell-note { display: block; font-size: 0.85rem; color: var(--muted); }
+th.num { white-space: normal; }
+
+/* Section rhythm: a thin rule above each section of the track pages */
+.toc ~ h2[id] { padding-top: 22px; border-top: 1px solid var(--line); margin-top: 30px; }
+.toc + h2[id] { border-top: 0; padding-top: 0; }
+
+/* On this page: larger targets, current-section highlight, fade hint for sideways scroll */
+.toc a { display: inline-block; padding: 6px 0; }
+.toc a[aria-current="location"] { color: var(--accent-dark); box-shadow: inset 0 -2px var(--accent); }
+/* Small or short screens: the section menu does not stick, so focus is never hidden (WCAG 2.4.11) */
+@media (max-width: 640px), (max-height: 600px) {
+  .toc { position: static; -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
+  html { scroll-padding-top: 70px; }
+}
+
+/* ---------------------------------------------------------------- About Us: people and partners */
+.person { display: flex; gap: 14px; align-items: center; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--accent-soft); }
+.avatar-initials { display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; color: var(--accent-dark); }
+.person .name a { color: var(--text); }
+.partners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 10px; }
+.partner { display: flex; flex-direction: column; gap: 4px; }
+.partner-logo { height: 84px; display: flex; align-items: center; justify-content: center; background: #fff;
+  border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px; overflow: hidden; }
+.partner-logo img { max-height: 64px; max-width: 85%; width: auto; height: auto; }
+.partner-logo img[src*="people/"] { max-height: none; max-width: none; width: 100%; height: 100%; object-fit: cover; }
+.partner .name { font-weight: 600; line-height: 1.3; }
+.partner .name a { color: var(--text); }
+.partner .affil { color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+.at-a-glance > .timeline:first-child { border-top: 0; padding-top: 0; margin-top: 4px; }

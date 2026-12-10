@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=20261210" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,12 +19,11 @@
     <nav class="site-nav" aria-label="Main">
       <button type="button" class="menu-icon" aria-expanded="false" aria-controls="site-menu" hidden><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
       <div class="trigger" id="site-menu">
-        <a href="index.html">About</a>
+        <a href="index.html">Home</a>
         <a href="timeline.html">Timeline</a>
         <a href="track1.html" aria-current="page">Track 1</a>
         <a href="track2.html">Track 2</a>
         <a href="faqs.html">FAQs</a>
-        <a href="about-us.html">About Us</a>
       </div>
     </nav>
   </div>
@@ -32,33 +31,35 @@
 
 <main id="main">
 <div class="wrapper">
-<h1 class="page-title">Track 1: Automatic speech recognition</h1>
+<p class="track-kicker">Track 1 · ASR</p>
+<h1 class="page-title">Automatic speech recognition</h1>
 <p class="lead">Transcribe read and spontaneous Puno Quechua from speakers who are not in the training data.</p>
 
-<div class="card at-a-glance">
-  <span class="kicker">Key facts</span>
-  <dl>
-    <dt>Training data</dt><dd>Common Voice Scripted 27 and Spontaneous 5, about 70 h, CC0</dd>
-    <dt>Test data</dt><dd>RimayASR, about 5 h of audio only, sent to registered teams on 13 Jan 2027</dd>
-    <dt>Output</dt><dd>One transcript per test utterance</dd>
-    <dt>Ranking</dt><dd>Word error rate (WER) on the full test set, lower is better</dd>
-    <dt>Baseline</dt><dd>WER 11.6 read, 16.0 spontaneous (public Common Voice test split)</dd>
-    <dt>Submissions</dt><dd>Up to 3, by 31 Jan 2027, 23:59 AoE</dd>
-  </dl>
+<section class="card at-a-glance" aria-label="Key dates and registration">
+  <ol class="timeline" aria-label="Key dates" style="--n:5">
+    <li data-kind="deadline"><time datetime="2027-01-11">11 Jan 2027</time><span class="label">Register</span></li>
+    <li><time datetime="2027-01-13">13 Jan 2027</time><span class="label">Test data sent</span></li>
+    <li data-kind="deadline"><time datetime="2027-01-31">31 Jan 2027</time><span class="label">Submit (up to 3)</span></li>
+    <li><time datetime="2027-02-05">5 Feb 2027</time><span class="label">Results emailed</span></li>
+    <li data-kind="deadline"><time datetime="2027-02-09">9 Feb 2027</time><span class="label">Paper due</span></li>
+  </ol>
+  <p class="small muted timeline-note">Deadlines are 23:59 <a href="rules.html#glossary">Anywhere on Earth (AoE)</a>. Results arrive 4 days before the paper deadline, so start writing early. <a href="timeline.html">Full timeline</a></p>
   <div class="buttons left">
-    <a class="btn primary" href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">Register <small>· by 11 Jan</small></a>
-    <a class="btn" href="#data">Get the data</a>
-    <a class="btn" href="#baselines">Baselines</a>
+    <a class="btn primary" href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">Register your team</a>
+    <a class="btn" href="#data">Data sets</a>
+    <a class="btn" href="#baselines">Baseline results</a>
   </div>
-</div>
+</section>
 
-<ol class="timeline" aria-label="Key dates for this track" style="--n:4">
-  <li data-kind="deadline"><time datetime="2027-01-11">11 Jan</time><span class="label">Register</span></li>
-  <li><time datetime="2027-01-13">13 Jan</time><span class="label">Test data sent</span></li>
-  <li data-kind="deadline"><time datetime="2027-01-31">31 Jan</time><span class="label">Submit transcripts</span></li>
-  <li data-kind="deadline"><time datetime="2027-02-09">9 Feb</time><span class="label">Paper due</span></li>
-</ol>
-<p class="small muted timeline-note">All deadlines 23:59 AoE · <a href="timeline.html">Full timeline →</a></p>
+<section class="card next-steps" aria-labelledby="steps">
+  <h2 id="steps" class="kicker">Next steps</h2>
+  <ol>
+    <li><a href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">Register your team</a>: one person registers for the whole team, by 11 January 2027.</li>
+    <li>Create a Mozilla Data Collective account and download the <a href="#data">two data sets</a>.</li>
+    <li>Run the baseline: <a href="https://github.com/QuechuaBase/asr-puno-quechua" target="_blank" rel="noopener">QuechuaBase/asr-puno-quechua</a>.</li>
+    <li>Join the open orientation hour on 17 December 2026, 17:00 to 18:00 UTC: <a href="https://forms.gle/ztQY5wR35bVyjGNb9" target="_blank" rel="noopener">sign up</a>.</li>
+  </ol>
+</section>
 
 <nav class="toc" aria-label="On this page">
   <a href="#task">Task</a><a href="#data">Data</a><a href="#submission">Submission</a><a href="#evaluation">Evaluation</a><a href="#baselines">Baselines</a><a href="#rules">Rules</a>
@@ -66,65 +67,75 @@
 
 <h2 id="task">Task</h2>
 <ul>
-  <li>Transcribe each utterance of the blind test set (RimayASR): about 5 h, half scripted and half spontaneous speech.</li>
-  <li>The test set is released as audio only, without speech-type or speaker labels. Its speakers do not appear in Common Voice, and its scripted sentences are not Common Voice prompts.</li>
-  <li>Any public data or pretrained model may be used, including other Quechua varieties and large multilingual models, if it is declared in your paper.</li>
+  <li>Transcribe each utterance of the new test set (RimayASR): about 5 hours, half scripted and half spontaneous speech.</li>
+  <li>The test audio comes without labels: it does not say which speech is scripted or who is speaking. Its speakers are not in Common Voice, and its scripted sentences are new.</li>
+  <li>You may use any public data or pretrained model, including other Quechua varieties and large multilingual models. Declare them in your paper.</li>
 </ul>
 
 <h2 id="data">Data</h2>
-<div class="table-scroll"><table>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Training data">
+<table>
 <caption class="sr-only">Training data</caption>
 <thead><tr><th>Set</th><th>Size</th><th>Transcripts</th></tr></thead>
 <tbody>
-<tr><td><a href="https://mozilladatacollective.com/datasets/cmu62ctgp00o9nq07canzmu07" target="_blank" rel="noopener">Common Voice Scripted Speech 27</a></td><td>34.88 h (31.18 h validated), 25,423 utterances, 81 speakers</td><td>Read prompts, curated</td></tr>
-<tr><td><a href="https://mozilladatacollective.com/datasets/cmu60wldk00jcnq07eaxdrdl5" target="_blank" rel="noopener">Common Voice Spontaneous Speech 5</a></td><td>35.41 h (5.18 h validated), 7,305 utterances, 110 speakers</td><td>Community-validated (gold) where available, automatic (silver) otherwise, each marked. Mostly silver transcripts; useful as extra or unlabelled audio</td></tr>
+<tr><td>Common Voice Scripted Speech 27</td><td>34.88 hours (31.18 checked), 25,423 utterances, 81 speakers</td><td>Read sentences, checked by the community</td></tr>
+<tr><td>Common Voice Spontaneous Speech 5</td><td>35.41 hours (5.18 checked), 7,305 utterances, 110 speakers</td><td>Most transcripts were made by a machine (silver); some were checked by the community (gold). Each is marked. Use this set as extra training data or as untranscribed audio.</td></tr>
+<tr><td><a href="https://github.com/QuechuaBase/asr-puno-quechua/tree/main/data/shared-task" target="_blank" rel="noopener">Curated transcripts</a> for Scripted Speech 27</td><td>2,067 sentences. Covers the validated utterances only: 22,727 of 25,423, from 77 of 81 speakers</td><td>One cleaned text per sentence in Puno Quechua spelling: lower case, no punctuation. Join to the clips with <code>sentence_id</code>.</td></tr>
 </tbody></table></div>
-<p>Both sets are public under CC0-1.0 on the Mozilla Data Collective. Create an account and accept the data usage agreement:
-  no re-identification of speakers, no redistribution. Both sets may be used for both tracks, and you may define your own
-  train and dev splits; describe them in your paper. The speaker-disjoint train and dev lists used by the baselines are
-  published for comparability.</p>
-<aside class="notice" role="note"><b>Note on the omniASR family.</b> Omnilingual ASR models may have seen Common Voice Puno Quechua,
-  including the scripted prompt texts, during pre-training. Results on Common Voice splits may therefore be optimistic with these
-  models. The blind test set is not affected. Declare their use in your paper.</aside>
+<div class="buttons left downloads">
+  <a class="btn" href="https://mozilladatacollective.com/datasets/cmu62ctgp00o9nq07canzmu07" target="_blank" rel="noopener">Download Scripted Speech 27</a>
+  <a class="btn" href="https://mozilladatacollective.com/datasets/cmu60wldk00jcnq07eaxdrdl5" target="_blank" rel="noopener">Download Spontaneous Speech 5</a>
+  <a class="btn" href="https://github.com/QuechuaBase/asr-puno-quechua/blob/main/data/shared-task/validated_sentences_curated.tsv" target="_blank" rel="noopener">Curated transcripts (TSV)</a>
+</div>
+<p>Both sets are on the Mozilla Data Collective under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> (free to use; see the <a href="rules.html#glossary">glossary</a>). The curated transcripts are also released under CC0 1.0. Create an account and accept the data
+  usage agreement: do not try to identify speakers, and do not share the data. Both sets may be used for both tracks. You may
+  make your own train and dev splits; describe them in your paper. The train and dev lists used by the baselines are also published, so results can be compared.</p>
+<p><b>Using the curated transcripts.</b> We recommend them as the reference text for scripted speech. 16 sentence texts
+  appear under two IDs, and about 30 sentence pairs differ by one word: keep each pair on the same side of your splits.
+  Most words occur only once, so subword units (BPE, unigram or Morfessor) work better than whole words.
+  <a href="https://github.com/QuechuaBase/asr-puno-quechua/tree/main/data/shared-task" target="_blank" rel="noopener">Spelling conventions and usage</a>.</p>
+<aside class="notice" role="note"><b>Note on omniASR models.</b> These models may have seen Common Voice Puno Quechua, including
+  the scripted sentences, during training. So they may score too well on Common Voice. The new test set is not affected.
+  If you use them, say so in your paper.</aside>
 
 <h2 id="submission">Submission</h2>
-<ul>
-  <li>One TSV file per submission, one line per test utterance: the utterance ID and your transcript.</li>
-  <li>At most three scored submissions. The last valid one is ranked.</li>
-  <li>Deadline: 31 January 2027, 23:59 AoE. Results are emailed to each team on 5 February.</li>
-  <li>Exact file format, submission validator and upload link: <span class="tba">To be announced</span></li>
-</ul>
+<dl class="spec">
+  <dt>Format</dt><dd>One tab-separated text file (TSV) per submission: one line per test utterance, with its ID and your transcript.</dd>
+  <dt>Limit</dt><dd>At most three scored submissions. The last valid one is ranked.</dd>
+  <dt>Deadline</dt><dd>31 January 2027, 23:59 AoE.</dd>
+  <dt>Results</dt><dd>Emailed to each team on 5 February 2027.</dd>
+  <dt>Leaderboard</dt><dd>Public on Codabench from 15 January 2027. Link: <span class="tba">To be confirmed</span></dd>
+  <dt>Validator and upload</dt><dd><span class="tba">To be announced</span></dd>
+</dl>
 
 <h2 id="evaluation">Evaluation</h2>
-<ul>
-  <li><b>Primary ranking:</b> word error rate (WER) on the full test set, lower is better.</li>
-  <li><b>Also reported:</b> character error rate (CER); WER per speech type (scripted, spontaneous).</li>
-  <li><b>Fairness:</b> WER by gender and by age group.</li>
-  <li><b>Normalisation:</b> lowercasing, punctuation removal and a fixed spelling normalisation for orthographic variants,
-    applied identically to your transcripts and the references. Rates are computed over the whole test set. Normaliser rules and script: <span class="tba">To be announced</span></li>
-</ul>
-<p class="small muted">New to these metrics? See the <a href="rules.html#glossary">glossary</a>.</p>
+<dl class="spec">
+  <dt>Ranking</dt><dd>Word error rate (WER) on the whole test set. Lower is better.</dd>
+  <dt>Also reported</dt><dd>Character error rate (CER); WER for scripted and for spontaneous speech.</dd>
+  <dt>Fairness</dt><dd>WER by gender and by age group.</dd>
+  <dt>Spelling</dt><dd>Before scoring, we make spelling the same in your transcripts and in ours: lower case, no punctuation, and one spelling for words that are written in several ways. The test references follow the <a href="https://github.com/QuechuaBase/asr-puno-quechua/tree/main/data/shared-task" target="_blank" rel="noopener">spelling conventions of the curated transcripts</a>. Normalisation script: <span class="tba">To be announced</span></dd>
+</dl>
+<p class="small muted">New to these terms? See the <a href="rules.html#glossary">glossary</a>.</p>
 
 <h2 id="baselines">Baselines</h2>
-<div class="table-scroll"><table>
-<caption class="sr-only">Track 1 baselines</caption>
-<thead><tr><th>Baseline</th><th class="num">WER read</th><th class="num">WER spontaneous</th></tr></thead>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Track 1 baselines">
+<table>
+<caption class="sr-only">Track 1 baselines, WER in percent, lower is better</caption>
+<thead><tr><th>Baseline</th><th class="num">WER scripted (%)</th><th class="num">WER spontaneous (%)</th></tr></thead>
 <tbody>
-<tr><td>XLS-R 300M, continued pre-training on corpus audio, fine-tuned on scripted and spontaneous speech (silver transcripts)</td><td class="num">11.6</td><td class="num">16.0</td></tr>
-<tr><td>omniASR_LLM_300M, zero-shot</td><td class="num">22.4</td><td class="num">20.5</td></tr>
+<tr><td><b>XLS-R 300M</b><span class="cell-note">Further pre-trained on the corpus audio, then fine-tuned on scripted and spontaneous speech (silver transcripts)</span></td><td class="num">11.6</td><td class="num">16.0</td></tr>
+<tr><td><b>omniASR_LLM_300M</b><span class="cell-note">Zero-shot, no training on this data</span></td><td class="num">22.4</td><td class="num">20.5</td></tr>
 </tbody></table></div>
-<p class="small muted">Reference results on the public Common Voice test split. The organisers re-score the baselines on the blind test set; they are marked and not ranked.</p>
+<p class="small muted">Results on the public Common Voice test split. We also run the baselines on the new test set. They are shown there but not ranked.</p>
 <p>Code and models: <a href="https://github.com/QuechuaBase/asr-puno-quechua" target="_blank" rel="noopener">QuechuaBase/asr-puno-quechua</a></p>
 
 <h2 id="rules">Rules</h2>
 <p>The <a href="rules.html">challenge rules</a> apply to both tracks. In short: <a href="https://forms.gle/xa5nWQWjETztNzi47" target="_blank" rel="noopener">register</a> by 11 January 2027;
-  process test data automatically only; at most three scored submissions per track; a system description paper is required to be ranked.</p>
-<p><a href="rules.html">All challenge rules and glossary →</a></p>
+  process the test data automatically only; send at most three scored submissions per track; write a system description paper to be ranked.</p>
 
-<nav class="pager" aria-label="More pages">
-  <a href="index.html">← About</a>
-  <span><a href="faqs.html">FAQs</a> · <a href="timeline.html">Timeline</a></span>
-  <a href="track2.html">Track 2: Text-to-speech →</a>
+<nav class="pager" aria-label="Previous and next page">
+  <a class="pager-prev" href="index.html"><small>Previous</small><span><span aria-hidden="true">← </span>Home</span></a>
+  <a class="pager-next" href="track2.html"><small>Next</small><span>Track 2: Text-to-speech<span aria-hidden="true"> →</span></span></a>
 </nav>
 </div>
 </main>
@@ -132,7 +143,7 @@
 <footer class="site-footer">
   <div class="wrapper">
     <span>Rimay Challenge · Interspeech 2027</span>
-    <span><a href="rules.html">Rules</a> · <a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+    <span><a href="rules.html">Rules</a> · <a href="index.html#organisers">Organisers and contact</a> · Last updated 10 December 2026</span>
   </div>
 </footer>
 </body>

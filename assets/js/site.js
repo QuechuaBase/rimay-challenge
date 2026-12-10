@@ -84,6 +84,32 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // ---------------------------------------------------------------- "On this page": highlight the section in view
+  var toc = document.querySelector(".toc");
+  if (toc && "IntersectionObserver" in window) {
+    var links = {};
+    each(toc.querySelectorAll('a[href^="#"]'), function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    var setCurrent = function (id) {
+      Object.keys(links).forEach(function (k) {
+        if (k === id) links[k].setAttribute("aria-current", "location"); else links[k].removeAttribute("aria-current");
+      });
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setCurrent(e.target.id); });
+    }, { rootMargin: "-120px 0px -60% 0px" });
+    Object.keys(links).forEach(function (id) { var h = document.getElementById(id); if (h) io.observe(h); });
+  }
+
+  // ---------------------------------------------------------------- Email addresses
+  // Stored reversed in data attributes so simple scrapers do not find them; rebuilt here as mailto links.
+  each(document.querySelectorAll(".email[data-u][data-d]"), function (el) {
+    var rev = function (x) { return x.split("").reverse().join(""); };
+    var addr = rev(el.getAttribute("data-u")) + "\u0040" + rev(el.getAttribute("data-d"));
+    var a = document.createElement("a");
+    a.href = "mailto:" + addr; a.textContent = addr;
+    el.replaceWith(a);
+  });
+
   // ---------------------------------------------------------------- Logo carousel
   // A hidden copy of the list makes the loop seamless; without JS the list stays a static row.
   var marquee = document.querySelector(".marquee");

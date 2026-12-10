@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=20261210" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,12 +19,11 @@
     <nav class="site-nav" aria-label="Main">
       <button type="button" class="menu-icon" aria-expanded="false" aria-controls="site-menu" hidden><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
       <div class="trigger" id="site-menu">
-        <a href="index.html">About</a>
+        <a href="index.html">Home</a>
         <a href="timeline.html">Timeline</a>
         <a href="track1.html">Track 1</a>
         <a href="track2.html">Track 2</a>
         <a href="faqs.html">FAQs</a>
-        <a href="about-us.html">About Us</a>
       </div>
     </nav>
   </div>
@@ -49,21 +48,22 @@
 <h2 id="glossary">Glossary</h2>
 <dl class="glossary">
   <dt>AoE</dt><dd>Anywhere on Earth (UTC−12). A deadline is open until its date has ended everywhere in the world.</dd>
-  <dt>Blind test set</dt><dd>New recordings held by the organisers and sent to registered teams on 13 January 2027. Its speakers are not in the training data.</dd>
+  <dt>Blind test set</dt><dd>New test data held by the organisers and sent to registered teams on 13 January 2027: recordings for Track 1, sentences for Track 2. Its speakers are not in the training data.</dd>
+  <dt>CC0 1.0</dt><dd>Creative Commons Zero 1.0 Universal (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>): the creators waive their rights and place the data in the public domain, so it is free to use for any purpose, without attribution. Its short identifier is CC0-1.0. The Common Voice sets and the curated transcripts use it.</dd>
   <dt>WER</dt><dd>Word error rate: the share of words wrongly substituted, deleted or inserted in a transcript. Lower is better.</dd>
   <dt>CER</dt><dd>Character error rate: the same measure counted on characters. Lower is better.</dd>
   <dt>MOS</dt><dd>Mean opinion score: how natural speech sounds, from 1 (bad) to 5 (excellent), as judged by listeners.</dd>
   <dt>UTMOS</dt><dd>A neural model that predicts MOS automatically. Higher is better.</dd>
   <dt>NISQA</dt><dd>Another neural model that predicts speech quality as a MOS. Higher is better.</dd>
+  <dt>TSV and WAV</dt><dd>TSV: a plain text file with columns separated by tabs. WAV: an uncompressed audio file.</dd>
   <dt>Gold and silver transcripts</dt><dd>Gold transcripts were checked by community members; silver transcripts were generated automatically.</dd>
   <dt>Speaker-disjoint</dt><dd>No speaker appears in more than one split, so systems are tested on voices they have not heard.</dd>
   <dt>Voice-safety check</dt><dd>A test that a synthetic voice is not too similar to any real contributor in the training data.</dd>
 </dl>
 
-<nav class="pager" aria-label="More pages">
-  <a href="track2.html">← Track 2: Text-to-speech</a>
-  <span><a href="faqs.html">FAQs</a> · <a href="timeline.html">Timeline</a></span>
-  <a href="faqs.html">FAQs →</a>
+<nav class="pager" aria-label="Previous and next page">
+  <a class="pager-prev" href="track2.html"><small>Previous</small><span><span aria-hidden="true">← </span>Track 2: Text-to-speech</span></a>
+  <a class="pager-next" href="faqs.html"><small>Next</small><span>FAQs<span aria-hidden="true"> →</span></span></a>
 </nav>
 </div>
 </main>
@@ -71,7 +71,7 @@
 <footer class="site-footer">
   <div class="wrapper">
     <span>Rimay Challenge · Interspeech 2027</span>
-    <span><a href="rules.html">Rules</a> · <a href="about-us.html">Organisers and contact</a> · Last updated 10 December 2026</span>
+    <span><a href="rules.html">Rules</a> · <a href="index.html#organisers">Organisers and contact</a> · Last updated 10 December 2026</span>
   </div>
 </footer>
 </body>
