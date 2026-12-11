@@ -89,6 +89,11 @@ a:hover { text-decoration: underline; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
 .btn small { font-weight: 400; }
+/* Discord button: Discord's brand colour (white text 4.6:1) */
+.btn.discord { background: #5865f2; border-color: #5865f2; color: #fff; }
+.btn.discord:hover { background: #4752c4; border-color: #4752c4; color: #fff; }
+.btn.discord .icon { width: 1.5em; height: 1.5em; fill: currentColor; vertical-align: -0.4em; margin-left: 0.3em; }
+/* Discord logo: Simple Icons (CC0) */
 
 /* Sections */
 section { padding: 8px 0; }
