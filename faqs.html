@@ -4,6 +4,159 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQs · Rimay Challenge</title>
+<!-- SEO -->
+<meta name="description" content="Frequently asked questions about the Rimay Challenge: data, splits, curated transcripts, omniASR models, papers, registration and where to ask.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b66ff">
+<link rel="canonical" href="https://quechuabase.github.io/rimay-challenge/faqs.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rimay Challenge">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="FAQs · Rimay Challenge">
+<meta property="og:description" content="Frequently asked questions about the Rimay Challenge: data, splits, curated transcripts, omniASR models, papers, registration and where to ask.">
+<meta property="og:url" content="https://quechuabase.github.io/rimay-challenge/faqs.html">
+<meta property="og:image" content="https://quechuabase.github.io/rimay-challenge/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Members of the Illariy Ch'aska association in Nuñoa, Puno, Peru">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQs · Rimay Challenge">
+<meta name="twitter:description" content="Frequently asked questions about the Rimay Challenge: data, splits, curated transcripts, omniASR models, papers, registration and where to ask.">
+<meta name="twitter:image" content="https://quechuabase.github.io/rimay-challenge/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Members of the Illariy Ch'aska association in Nuñoa, Puno, Peru">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://quechuabase.github.io/rimay-challenge/faqs.html#webpage",
+   "url": "https://quechuabase.github.io/rimay-challenge/faqs.html",
+   "name": "FAQs · Rimay Challenge",
+   "description": "Frequently asked questions about the Rimay Challenge: data, splits, curated transcripts, omniASR models, papers, registration and where to ask.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://quechuabase.github.io/rimay-challenge/#website"
+   },
+   "about": {
+    "@id": "https://quechuabase.github.io/rimay-challenge/#challenge"
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://quechuabase.github.io/rimay-challenge/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "FAQs",
+      "item": "https://quechuabase.github.io/rimay-challenge/faqs.html"
+     }
+    ]
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "May we use data from other Quechua varieties or large multilingual models?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Any public data or pretrained model is allowed in both tracks if you declare it in your paper."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "May we use both scripted and spontaneous speech, and our own splits?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Both Common Voice sets may be used for both tracks, and you may define your own train and dev splits to better represent the data. Describe them in your paper. The baseline splits are published for comparability."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which transcripts should we use for scripted speech?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We recommend the curated transcripts: one cleaned text per sentence in Puno Quechua spelling (lower case, no punctuation), joined to the Common Voice clips by sentence_id. Some sentences repeat or differ by one word; keep these pairs on the same side of your train and dev splits."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can we use omniASR models?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if declared. Note that Omnilingual ASR models may have seen Common Voice Puno Quechua, including the scripted prompt texts, in pre-training, so a text-disjoint evaluation on Common Voice splits is hard to guarantee with them. The blind test is not affected."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "May we use the public Common Voice test split for training?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "To be confirmed by the organisers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can we look at the test audio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Test data must be processed automatically. Manual inspection, labelling or adaptation on test data is not allowed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What counts as an anonymised voice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A synthetic voice that cannot be traced to an individual contributor. The baseline builds voices from cluster centroids of speaker embeddings and discards centroids too close to a real speaker. Other methods are allowed if declared. Every voice must pass the published voice-safety check."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do we have to submit a paper?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, to be ranked. The paper is submitted to Interspeech 2027 by 9 February 2027 and reviewed in the regular process. Final inclusion of the challenge in the programme depends on the number of accepted papers, so every submitted paper matters."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do we register?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One person registers the whole team with the registration form by 11 January 2027, 23:59 AoE."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a registration fee?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, registration is free."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where can we ask questions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On the challenge Discord server: ask about the data, baselines or rules, find teammates and get updates. You can also write to the organisers."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /SEO -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
