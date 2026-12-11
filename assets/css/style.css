@@ -398,3 +398,10 @@ th.num { white-space: normal; }
 .partner .name a { color: var(--text); }
 .partner .affil { color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
 .at-a-glance > .timeline:first-child { border-top: 0; padding-top: 0; margin-top: 4px; }
+
+/* Call for participation: opening speech */
+.cfp-lead { font-size: 1.15em; line-height: 1.6; }
+.cfp-call { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; margin: 18px 0; border-radius: 0 8px 8px 0; }
+.cfp-call p { margin: 0 0 8px; }
+.cfp-call .cfp-punch { margin: 0; font-weight: 700; font-size: 1.15em; color: var(--accent-dark); }
+#call .buttons + p { margin-top: 12px; }
