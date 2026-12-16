@@ -138,15 +138,16 @@
 <caption class="sr-only">Training data</caption>
 <thead><tr><th>Set</th><th>Size</th><th>Transcripts</th></tr></thead>
 <tbody>
-<tr><td>Common Voice Scripted Speech 27</td><td>34.88 hours (31.18 checked), 25,423 utterances, 81 speakers</td><td>Read sentences, checked by the community</td></tr>
-<tr><td>Common Voice Spontaneous Speech 5</td><td>35.41 hours (5.18 checked), 7,305 utterances, 110 speakers</td><td>Most transcripts were made by a machine (silver); some were checked by the community (gold). Each is marked. Use this set as extra training data or as untranscribed audio.</td></tr>
-<tr><td><a href="https://github.com/QuechuaBase/asr-puno-quechua/tree/main/data/shared-task" target="_blank" rel="noopener">Curated transcripts</a> for Scripted Speech 27</td><td>2,067 sentences. Covers the validated utterances only: 22,727 of 25,423, from 77 of 81 speakers</td><td>One cleaned text per sentence in Puno Quechua spelling: lower case, no punctuation. Join to the clips with <code>sentence_id</code>.</td></tr>
+<tr><td><a href="https://mozilladatacollective.com/datasets/cmxnvfulj00a507o0mm6vhsz3" target="_blank" rel="noopener">Common Voice Scripted Speech 28</a></td><td>34.88 hours (31.17 checked), 25,423 utterances, 81 speakers</td><td>Read sentences, checked by the community</td></tr>
+<tr><td><a href="https://mozilladatacollective.com/datasets/cmxnww1pk00f507o07q3efv4m" target="_blank" rel="noopener">Common Voice Spontaneous Speech 6</a></td><td>35.41 hours (5.18 checked), 7,305 utterances, 110 speakers; 1,074 utterances with checked transcripts</td><td>Most transcripts were made by a machine (silver); some were checked by the community (gold). Each is marked. Use this set as extra training data or as untranscribed audio.</td></tr>
+<tr><td><a href="https://github.com/QuechuaBase/asr-puno-quechua/tree/main/data/shared-task" target="_blank" rel="noopener">Curated transcripts</a> for Scripted Speech 27 and 28</td><td>2,067 sentences, the same validated sentences in both versions. Counts for version 27: Covers the validated utterances only: 22,727 of 25,423, from 77 of 81 speakers</td><td>One cleaned text per sentence in Puno Quechua spelling: lower case, no punctuation. Join to the clips with <code>sentence_id</code>.</td></tr>
 </tbody></table></div>
 <div class="buttons left downloads">
-  <a class="btn" href="https://mozilladatacollective.com/datasets/cmu62ctgp00o9nq07canzmu07" target="_blank" rel="noopener">Download Scripted Speech 27</a>
-  <a class="btn" href="https://mozilladatacollective.com/datasets/cmu60wldk00jcnq07eaxdrdl5" target="_blank" rel="noopener">Download Spontaneous Speech 5</a>
+  <a class="btn" href="https://mozilladatacollective.com/datasets/cmxnvfulj00a507o0mm6vhsz3" target="_blank" rel="noopener">Download Scripted Speech 28</a>
+  <a class="btn" href="https://mozilladatacollective.com/datasets/cmxnww1pk00f507o07q3efv4m" target="_blank" rel="noopener">Download Spontaneous Speech 6</a>
   <a class="btn" href="https://github.com/QuechuaBase/asr-puno-quechua/blob/main/data/shared-task/validated_sentences_curated.tsv" target="_blank" rel="noopener">Curated transcripts (TSV)</a>
 </div>
+<p class="muted">New versions released on 14 December 2026: Scripted Speech 28 and Spontaneous Speech 6 hold the same recordings as Scripted Speech 27 and Spontaneous Speech 5 (same hours, clips and speakers), with updated validation and published train, dev and test splits. Earlier versions remain valid; declare which version you use in your paper.</p>
 <p>Both sets are on the Mozilla Data Collective under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> (free to use; see the <a href="rules.html#glossary">glossary</a>). The curated transcripts are also released under CC0 1.0. Create an account and accept the data
   usage agreement: do not try to identify speakers, and do not share the data. Both sets may be used for both tracks. You may
   make your own train and dev splits; describe them in your paper. The train and dev lists used by the baselines are also published, so results can be compared.</p>
